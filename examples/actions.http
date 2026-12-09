@@ -285,3 +285,37 @@ Content-Type: application/json
     "firmware": 26
   }
 }
+
+###
+
+# 7. Expected HTTP 200
+# 改版影响复核：引座台按原问题编号批量回读回执、完整路径与比例。
+# 前置：已开架、登记含 usher-desk 渠道的引座员画像、发布指南版次，
+# 并为这些编号 open-caption-layout-file / prepare+issue-evidence-copy。
+POST {{base}}/v1/actions/review-caption-revision-impact
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "actor": "usher-desk-1",
+  "channel": "usher-desk",
+  "batch": "evening-impact-batch-96",
+  "numbers": [
+    "counter-question-01",
+    "counter-question-12"
+  ]
+}
+
+###
+
+# 8. Expected HTTP 200
+# 回读同一批最近一次成功留存的复核报告（当前权限仍须有效）。
+POST {{base}}/v1/actions/get-caption-revision-review
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "actor": "usher-desk-1",
+  "channel": "usher-desk",
+  "batch": "evening-impact-batch-96"
+}

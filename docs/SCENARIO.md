@@ -21,3 +21,14 @@
 | 15 | `refine-evidence-question` | `turn` |
 | 16 | `revoke-audience` | `epoch` |
 | 17 | `read-current-evidence` | HTTP 403 |
+
+## 开演前的改版影响复核
+
+17 步日班流程覆盖单张问题单与单份回执的失效链路。面对 96 份问题单、12 轮复核更正时，
+引座台改用批量复核动作 `review-caption-revision-impact`：它按原编号回读全部换发回执、
+当前完整路径与比例，整批锁定同一版次和权限纪元，并保证同批重跑不新增复核、失败保留上一份、
+权限失效或回执撤回时不出原文且不计可签发。
+
+- 契约与字段：[改版影响复核](REVISION_IMPACT.md)
+- 96 单 × 12 轮可执行彩排（含 5 秒内延迟实测）：`python3 examples/review_batch_demo.py`
+- 回归：`python3 -m unittest tests.test_review -v`
